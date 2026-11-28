@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/lib/bitcoin.ts","./src/lib/mempool.ts","./src/lib/regtest.ts","./src/lib/solana.ts"],"version":"5.9.3"}
