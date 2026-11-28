@@ -129,3 +129,19 @@ npm run app:dev
 | `close_proof_buffer(...)` | Stager / anyone after 1h | Reclaim rent from an abandoned proof buffer |
 | `claim(height, headers)` | Anyone | Verify header chain PoW/BIP9, pay recipient ATA, close draft |
 | `close_draft()` | Stager / anyone after 1h | Reclaim rent from an unclaimed draft |
+
+## Testing status
+
+### Tested
+
+- **Rust unit tests (`cargo test`)** — 11 tests covering compact target decoding, 256-bit little-endian PoW comparison, BIP9 version signaling, BIP34 height decoding (including minimal sign-padded heights like `128` and `32_768`), canonical CompactSize varints, `parse_coinbase` (P2WPKH/P2TR, witness rejection, `MB\x20` commitment enforcement, bad prevout/payout/trailing bytes), multi-leaf Merkle folding, and the Bitcoin mainnet genesis block header hash.
+- **Anchor integration suite (`npm test`)** — 19 end-to-end tests against a real `solana-test-validator` deployed via BPF Upgradeable Loader (`ProgramData` upgrade-authority check), exercising P2WPKH + 6 confirmations, P2TR + 3-tx Merkle path + height `128`, oversized proofs via multi-tx `ProofBuffer` chunking (>1,340B payload), duplicate claims, invalid version/difficulty/chain/Merkle/height/recipient/payout, pause/unpause, `close_draft`, `close_proof_buffer`, `max_claims`, underfunded vault, `withdraw_campaign`, `close_campaign`, and `update_admin`.
+- **Localnet sandbox (`npm run localnet:up` + `npm run localnet:demo`)** — full deploy, bootstrap, and synthetic regtest PoW claims at heights `1` and `128` with verified SPL token transfers.
+- **Web app (`app/`)** — TypeScript + Vite production build (`npm run app:build`), live headless-browser fetch and local verification of Bitcoin mainnet block `#880,000` (+ 6 descendant headers, 562 txids, stripped coinbase, 10-level Merkle path) from `mempool.space`, and in-browser regtest mining + 8/8 pre-flight checks against a live localnet validator.
+
+### Not yet tested
+
+- **Browser wallet signing flow** — Phantom/Solflare wallet connection and on-chain transaction submission from the web UI have not been clicked through with a live browser extension wallet.
+- **Live Bitcoin node (`bitcoind`) / signet / testnet4 / mainnet claim** — on-chain claims have only been executed with synthetic regtest blocks (`0x207fffff`), not a real mined block containing an `MB\x20<pubkey>` coinbase commitment from a mining pool or `bitcoind`.
+- **Solana devnet / mainnet deployment** — the program has only been deployed and tested on localnet, not Solana devnet or mainnet-beta.
+- **Independent security audit** — the program has only undergone internal static review; do not use with real funds on mainnet without an external audit.
