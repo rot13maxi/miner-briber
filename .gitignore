@@ -5,3 +5,5 @@ test-ledger/
 *.log
 .DS_Store
 .localnet/
+app/node_modules/
+app/dist/

@@ -9,7 +9,9 @@
     "localnet:status": "bash scripts/localnet.sh status",
     "localnet:down": "bash scripts/localnet.sh down",
     "localnet:reset": "bash scripts/localnet.sh reset",
-    "localnet:claim": "npx ts-node --transpile-only scripts/localnet.ts mine-claim"
+    "localnet:claim": "npx ts-node --transpile-only scripts/localnet.ts mine-claim",
+    "app:dev": "npm --prefix app run dev",
+    "app:build": "npm --prefix app run build"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",

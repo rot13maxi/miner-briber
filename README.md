@@ -28,6 +28,13 @@ tests/
 scripts/
   localnet.sh       Local validator lifecycle (up, test, demo, status, down, reset)
   localnet.ts       CLI to bootstrap localnet state and mine/claim synthetic blocks
+app/
+  src/
+    App.tsx        Web claim console (mempool.space proof fetcher + Solana wallet claim flow)
+    lib/bitcoin.ts Browser Bitcoin header, SegWit stripper, BIP34, and Merkle path builder
+    lib/mempool.ts mempool.space REST client (mainnet, signet, testnet4)
+    lib/solana.ts  Anchor client (auto-selects single-tx stage_claim vs chunked ProofBuffer)
+    lib/regtest.ts Browser synthetic regtest miner for localnet testing
 DESIGN.md           Architecture, validation rules, and threat model
 ```
 
@@ -74,6 +81,33 @@ npm run localnet:status
 npm run localnet:down
 npm run localnet:reset
 ```
+
+## Web App
+
+A client-side React + Vite claim console lives in `app/`. Give it any Bitcoin blockhash or height and it:
+
+1. Fetches the header, `confirmations` descendant headers, ordered txids, and raw coinbase hex directly from `mempool.space` (mainnet, signet, or testnet4).
+2. Strips SegWit witness data, decodes BIP34 height, extracts the `MB\x20<pubkey>` recipient commitment and eligible P2WPKH/P2TR outputs, builds the index-0 Merkle path, and verifies PoW, BIP9 signaling, Merkle root, and on-chain `DifficultyTable` locally.
+3. Connects to Phantom/Solflare and submits either single-tx `stage_claim` or multi-tx `ProofBuffer` chunks followed by `claim`.
+
+```bash
+# Start localnet sandbox (optional, for testing against localnet)
+npm run localnet:up
+
+# Run the web app
+npm --prefix app install
+npm run app:dev
+```
+
+### Screenshots
+
+**Live `mempool.space` mainnet block inspection** (fetches block `#880,000` + 6 descendant headers, 562 txids, strips coinbase witness, folds 10-level Merkle path, and runs pre-flight checks):
+
+![MinerBriber mempool.space mainnet block inspection](docs/screenshots/mempool-inspect.png)
+
+**Ready-to-claim regtest block against live localnet** (all 8 pre-flight checks passing against on-chain Campaign #1 & DifficultyTable):
+
+![MinerBriber ready-to-claim regtest proof](docs/screenshots/regtest-ready.png)
 
 ## Instructions
 
