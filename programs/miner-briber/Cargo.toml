@@ -1,0 +1,32 @@
+[package]
+name = "miner-briber"
+version = "0.1.0"
+description = "BIP9 miner payouts on Solana"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "miner_briber"
+
+[features]
+default = []
+anchor-debug = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31", features = ["init-if-needed"] }
+anchor-spl = "0.31"
+
+# Anchor 0.31's Solana 2.3 dependency tree resolves to crates that require
+# edition2024; platform-tools v1.48 ships Rust 1.84. Pin the first crates that
+# introduce the requirement so `anchor build` remains reproducible.
+blake3 = "=1.5.5"
+zeroize = "=1.8.1"
+zeroize_derive = "=1.4.2"
+proc-macro-crate = "=3.2.0"
+indexmap = "=2.7.1"
+unicode-segmentation = "=1.12.0"

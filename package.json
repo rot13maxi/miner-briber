@@ -1,0 +1,27 @@
+{
+  "name": "miner-briber",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "bash scripts/localnet.sh test",
+    "test:rust": "cargo test",
+    "localnet:up": "bash scripts/localnet.sh up",
+    "localnet:demo": "bash scripts/localnet.sh demo",
+    "localnet:status": "bash scripts/localnet.sh status",
+    "localnet:down": "bash scripts/localnet.sh down",
+    "localnet:reset": "bash scripts/localnet.sh reset",
+    "localnet:claim": "npx ts-node --transpile-only scripts/localnet.ts mine-claim"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.95.3"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.5",
+    "@types/mocha": "^10.0.1",
+    "chai": "^4.3.7",
+    "mocha": "^10.2.0",
+    "ts-mocha": "^10.0.0",
+    "typescript": "^5.5.4"
+  }
+}

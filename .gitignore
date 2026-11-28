@@ -1,0 +1,7 @@
+.anchor/
+target/
+node_modules/
+test-ledger/
+*.log
+.DS_Store
+.localnet/
